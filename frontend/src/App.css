@@ -1,0 +1,283 @@
+
+/* ==============================
+   GENERAL PAGE STYLING
+================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: #121213;
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+}
+
+/* ==============================
+   MAIN GAME CONTAINER
+================================= */
+
+.game-container {
+  min-height: 100vh;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding: 20px 15px 35px;
+  text-align: center;
+}
+
+/* ==============================
+   GAME TITLE
+================================= */
+
+h1 {
+  font-size: clamp(28px, 7vw, 42px);
+  letter-spacing: 3px;
+  margin: 10px 0 15px;
+}
+
+/* ==============================
+   ATTEMPTS COUNTER
+================================= */
+
+.game-container > p {
+  color: #d7dadc;
+  font-size: 17px;
+  margin: 8px 0 20px;
+}
+
+/* ==============================
+   GAME BOARD
+================================= */
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+
+  width: min(100%, 320px);
+  margin: 15px auto 25px;
+}
+
+.tile {
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  border: 2px solid #3a3a3c;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: clamp(20px, 6vw, 27px);
+  font-weight: bold;
+  text-transform: uppercase;
+  color: white;
+}
+
+/* Tile colours */
+
+.tile.green {
+  background-color: #538d4e;
+  border-color: #538d4e;
+}
+
+.tile.yellow {
+  background-color: #b59f3b;
+  border-color: #b59f3b;
+}
+
+.tile.grey {
+  background-color: #3a3a3c;
+  border-color: #3a3a3c;
+}
+
+/* ==============================
+   ON-SCREEN KEYBOARD
+================================= */
+
+.keyboard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+
+  width: 100%;
+  max-width: 500px;
+  margin: 5px auto 20px;
+}
+
+.keyboard-row {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  width: 100%;
+}
+
+.key {
+  flex: 1;
+  min-width: 0;
+  max-width: 48px;
+  height: clamp(42px, 7vw, 52px);
+
+  border: none;
+  border-radius: 5px;
+
+  background-color: #818384;
+  color: white;
+
+  font-size: clamp(10px, 2.5vw, 14px);
+  font-weight: bold;
+  cursor: pointer;
+
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.key:hover:not(:disabled) {
+  filter: brightness(1.15);
+}
+
+.key:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+/* Keyboard tile colours */
+
+.key.green {
+  background-color: #538d4e;
+}
+
+.key.yellow {
+  background-color: #b59f3b;
+}
+
+.key.grey {
+  background-color: #3a3a3c;
+}
+
+/* Disabled keyboard */
+
+.key:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* Enter and Backspace buttons */
+
+.keyboard-row:last-child .key:first-child,
+.keyboard-row:last-child .key:last-child {
+  flex: 1.5;
+  max-width: 65px;
+  font-size: clamp(9px, 2vw, 11px);
+}
+
+/* ==============================
+   GAME RESULT MESSAGES
+================================= */
+
+.game-result {
+  width: min(100%, 350px);
+  margin: 10px auto;
+  padding: 18px;
+  border-radius: 10px;
+}
+
+.game-result h2 {
+  margin: 0 0 10px;
+  font-size: 23px;
+}
+
+.game-result p {
+  margin: 7px 0;
+  font-size: 16px;
+}
+
+.game-result.win {
+  background-color: #203b25;
+  color: #a8e6a3;
+}
+
+.game-result.lose {
+  background-color: #402525;
+  color: #ffb3b3;
+}
+
+/* ==============================
+   PLAY AGAIN BUTTON
+================================= */
+
+.game-container > button {
+  padding: 12px 25px;
+  margin: 10px auto;
+
+  border: none;
+  border-radius: 6px;
+
+  background-color: #538d4e;
+  color: white;
+
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+
+  transition: background-color 0.2s;
+}
+
+.game-container > button:hover:not(:disabled) {
+  background-color: #65a85e;
+}
+
+.game-container > button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ==============================
+   MOBILE RESPONSIVENESS
+================================= */
+
+@media (max-width: 400px) {
+  .game-container {
+    padding: 15px 8px 25px;
+  }
+
+  .board {
+    gap: 4px;
+  }
+
+  .keyboard {
+    gap: 6px;
+  }
+
+  .keyboard-row {
+    gap: 3px;
+  }
+
+  .key {
+    border-radius: 4px;
+  }
+
+  .game-result {
+    padding: 14px;
+  }
+}
+.game-container {
+  justify-content: flex-start;
+  gap: 0;
+}
+
+.board {
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+.keyboard {
+  margin-top: 10px;
+}
